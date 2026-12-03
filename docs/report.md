@@ -109,7 +109,7 @@
 *   **Время выполнения:** < 5 секунд (без сети и реальной БД).
 
 **Результаты тестов:**
-![fig12](images/fig12.png)
+![fig12](images/fig12.jpg)
 
 ---
 
@@ -119,7 +119,7 @@
 *   **GitHub Actions:** Настроен workflow (`.github/workflows/tests.yml`), который собирает проект и прогоняет тесты на Ubuntu.
 
 **Скриншот CI:**
-![fig13](images/fig13.png)
+![fig13](images/fig13.jpg)
 
 ---
 
