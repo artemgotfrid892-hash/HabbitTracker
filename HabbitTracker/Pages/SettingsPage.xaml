@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HabbitTracker.Pages.SettingsPage"
+             Title="Настройки">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+        
+        <!-- Переключатель темы -->
+        <Label Text="Оформление" FontSize="18" FontAttributes="Bold" />
+        <Grid ColumnDefinitions="*, Auto">
+            <Label Text="Тёмная тема" VerticalOptions="Center" />
+            <Switch Grid.Column="1" x:Name="ThemeSwitch" Toggled="OnThemeToggled" />
+        </Grid>
+
+        <BoxView HeightRequest="1" Color="LightGray" Margin="0,10" />
+
+        <Label Text="О приложении" FontSize="18" FontAttributes="Bold" />
+        <Label Text="Трекер привычек HabitTracker" />
+        <Label Text="Версия 1.0.0" TextColor="Gray" />
+
+    </VerticalStackLayout>
+</ContentPage>

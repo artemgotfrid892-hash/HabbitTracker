@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HabbitTracker.ViewModels"
+             x:Class="HabbitTracker.Pages.AddHabitPage"
+             x:DataType="vm:AddHabitViewModel"
+             Title="Новая привычка">
+    
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Отмена" Clicked="OnCancelClicked" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            
+            <Label Text="Название *" FontAttributes="Bold" />
+            <Entry Text="{Binding Name}" Placeholder="Например: Отжимания" MaxLength="50" />
+
+            <Label Text="Описание" FontAttributes="Bold" />
+            <Editor Text="{Binding Description}" Placeholder="Необязательно" MaxLength="200" HeightRequest="100" />
+
+            <Label Text="Иконка" FontAttributes="Bold" />
+            <Picker ItemsSource="{Binding AvailableIcons}" 
+                    ItemDisplayBinding="{Binding Title}" 
+                    SelectedItem="{Binding SelectedIcon}" />
+            
+            <Label Text="Цвет" FontAttributes="Bold" />
+            <Picker ItemsSource="{Binding AvailableColors}" 
+                    ItemDisplayBinding="{Binding Title}" 
+                    SelectedItem="{Binding SelectedColor}" />
+            
+            <Label Text="Цель (дней)" FontAttributes="Bold" />
+            <Picker ItemsSource="{Binding AvailableGoals}" 
+                    SelectedItem="{Binding GoalDays}" />
+
+            <Button Text="Сохранить" Command="{Binding SaveCommand}" Margin="0,20,0,0" />
+            <Button Text="Отмена" Command="{Binding CancelCommand}" BackgroundColor="Gray" />
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

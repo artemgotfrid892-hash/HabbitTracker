@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:HabitTracker.Core.Models;assembly=HabitTracker.Core"
+             xmlns:conv="clr-namespace:HabbitTracker.Converters"
+             x:Class="HabbitTracker.Pages.HabitDetailsPage"
+             x:DataType="models:Habit"
+             Title="Детали привычки">
+
+    <ContentPage.Resources>
+        <conv:IconConverter x:Key="IconConverter" />
+        <conv:ColorConverter x:Key="ColorConverter" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            
+            <!-- Шапка с иконкой и названием -->
+            <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                <Border WidthRequest="60" HeightRequest="60" StrokeShape="RoundRectangle 30" 
+                        BackgroundColor="{Binding ColorKey, Converter={StaticResource ColorConverter}}">
+                    <Label Text="{Binding IconKey, Converter={StaticResource IconConverter}}" 
+                           FontSize="30" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <VerticalStackLayout VerticalOptions="Center">
+                    <Label Text="{Binding Name}" FontSize="24" FontAttributes="Bold" />
+                    <Label Text="{Binding GoalDays, StringFormat='Цель: {0} дн.'}" FontSize="14" TextColor="Gray" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Описание" FontAttributes="Bold" TextColor="Gray" />
+                <Label Text="{Binding Description}" FontSize="16" />
+            </VerticalStackLayout>
+
+            <!-- Статистика -->
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                <Border Padding="15" StrokeShape="RoundRectangle 10" BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#2D2D30}">
+                    <VerticalStackLayout>
+                        <Label Text="Текущая серия" FontSize="12" TextColor="Gray" />
+                        <Label Text="{Binding CurrentStreak, StringFormat='{0} дн.'}" FontSize="20" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Padding="15" StrokeShape="RoundRectangle 10" BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#2D2D30}">
+                    <VerticalStackLayout>
+                        <Label Text="Лучшая серия" FontSize="12" TextColor="Gray" />
+                        <Label Text="{Binding BestStreak, StringFormat='{0} дн.'}" FontSize="20" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Дата создания -->
+            <Label Text="{Binding CreatedAt, StringFormat='Создано: {0:dd.MM.yyyy}'}" FontSize="14" TextColor="Gray" HorizontalOptions="Center" />
+
+            <BoxView HeightRequest="1" Color="LightGray" Margin="0,10" />
+
+            <Button x:Name="MarkButton" Text="Отметить сегодня" Clicked="OnMarkClicked" />
+            <Button Text="Удалить привычку" Clicked="OnDeleteClicked" BackgroundColor="#DC2626" />
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

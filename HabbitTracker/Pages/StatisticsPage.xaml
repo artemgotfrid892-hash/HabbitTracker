@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HabbitTracker.ViewModels"
+             xmlns:models="clr-namespace:HabitTracker.Core.Models;assembly=HabitTracker.Core"
+             x:Class="HabbitTracker.Pages.StatisticsPage"
+             x:DataType="vm:StatisticsViewModel"
+             Title="Статистика">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="20">
+            
+            <!-- Плитки со сводкой -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <Border Grid.Column="0" Padding="10" StrokeShape="RoundRectangle 10" 
+                        BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#2D2D30}">
+                    <VerticalStackLayout>
+                        <Label Text="Всего" FontSize="12" TextColor="{AppThemeBinding Light=Gray, Dark=#AAAAAA}" HorizontalOptions="Center" />
+                        <Label Text="{Binding Stats.TotalHabits}" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" 
+                               TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    </VerticalStackLayout>
+                </Border>
+    
+                <Border Grid.Column="1" Padding="10" StrokeShape="RoundRectangle 10" 
+                        BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#2D2D30}">
+                    <VerticalStackLayout>
+                        <Label Text="Сегодня" FontSize="12" TextColor="{AppThemeBinding Light=Gray, Dark=#AAAAAA}" HorizontalOptions="Center" />
+                        <Label Text="{Binding Stats.DoneToday}" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" 
+                               TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    </VerticalStackLayout>
+                </Border>
+    
+                <Border Grid.Column="2" Padding="10" StrokeShape="RoundRectangle 10" 
+                        BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#2D2D30}">
+                    <VerticalStackLayout>
+                        <Label Text="Достигли цели" FontSize="12" TextColor="{AppThemeBinding Light=Gray, Dark=#AAAAAA}" HorizontalOptions="Center" />
+                        <Label Text="{Binding Stats.GoalsReached}" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" 
+                               TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Общий прогресс -->
+            <Label Text="{Binding Stats.AverageProgressPercent, StringFormat='Средний прогресс: {0:F1} %'}" FontSize="16" FontAttributes="Bold" />
+            <Label Text="{Binding Stats.LongestCurrentStreak, StringFormat='Лучшая серия сейчас: {0} дн.'}" FontSize="14" TextColor="Gray" />
+            <Label Text="{Binding Stats.LongestEverStreak, StringFormat='Рекорд за всё время: {0} дн.'}" FontSize="14" TextColor="Gray" />
+
+            <BoxView HeightRequest="1" Color="LightGray" Margin="0,10" />
+
+            <Label Text="Все привычки" FontSize="18" FontAttributes="Bold" />
+            <CollectionView ItemsSource="{Binding Stats.Rows}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:HabitProgressRow">
+                        <Grid Padding="5" ColumnDefinitions="Auto, *, Auto">
+                            <Label Text="{Binding Glyph}" FontSize="20" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding Name}" VerticalOptions="Center" Margin="10,0" />
+                            <Label Grid.Column="2" Text="{Binding Progress, StringFormat='{0:P0}'}" VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

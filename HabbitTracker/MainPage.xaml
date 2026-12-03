@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HabbitTracker.ViewModels"
+             xmlns:myModels="clr-namespace:HabbitTracker.Models"
+             xmlns:conv="clr-namespace:HabbitTracker.Converters"
+             x:Class="HabbitTracker.MainPage"
+             x:DataType="vm:HabitsViewModel"
+             Title="Привычки">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <conv:IconConverter x:Key="IconConverter" />
+            <conv:ColorConverter x:Key="ColorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+" Command="{Binding GoToAddHabitCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto, *">
+        
+        <ActivityIndicator IsRunning="{Binding IsLoading}" 
+                           IsVisible="{Binding IsLoading}" 
+                           HorizontalOptions="Center" 
+                           VerticalOptions="Center" 
+                           Grid.RowSpan="2"/>
+
+        <CollectionView ItemsSource="{Binding Habits}" 
+                        Grid.Row="1"
+                        SelectionMode="None">
+            
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="myModels:HabitCardModel">
+                    
+                    <Border Margin="10,5" Padding="15" 
+                            StrokeShape="RoundRectangle 15" 
+                            BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#2D2D30}"
+                            Stroke="{AppThemeBinding Light=#E0E0E0, Dark=#3E3E42}">
+                        
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer 
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HabitsViewModel}}, Path=GoToDetailsCommand}"
+                                CommandParameter="{Binding Id}" />
+                        </Border.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="Auto, *, Auto, Auto" RowDefinitions="Auto, Auto, Auto" ColumnSpacing="10" RowSpacing="2">
+                            
+                            <!-- Иконка -->
+                            <Border Grid.RowSpan="3" 
+                                    WidthRequest="50" HeightRequest="50"
+                                    StrokeShape="RoundRectangle 25" 
+                                    BackgroundColor="{Binding ColorHex}"
+                                    VerticalOptions="Center">
+                                <Label Text="{Binding Glyph}" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+
+                            <!-- Название и серия -->
+                            <Label Grid.Column="1" Grid.Row="0" 
+                                   Text="{Binding Name}" 
+                                   FontSize="18" FontAttributes="Bold" 
+                                   VerticalOptions="End" />
+
+                            <Label Grid.Column="1" Grid.Row="1" 
+                                   Text="{Binding StreakText}" 
+                                   FontSize="14" TextColor="Gray" 
+                                   VerticalOptions="Start" />
+
+                            <Button Grid.Column="2" Grid.Row="0" Grid.RowSpan="2"
+                                    Text="Отметить"
+                                    VerticalOptions="Center"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HabitsViewModel}}, Path=MarkCompletedCommand}"
+                                    CommandParameter="{Binding .}" />
+                            
+                            <Button Grid.Column="3" Grid.Row="0" Grid.RowSpan="2"
+                                    Text="🗑" 
+                                    FontSize="20"
+                                    BackgroundColor="Transparent"
+                                    TextColor="Gray"
+                                    VerticalOptions="Center"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HabitsViewModel}}, Path=DeleteHabitCommand}"
+                                    CommandParameter="{Binding .}" />
+
+                            <ProgressBar Grid.Row="2" Grid.Column="1" 
+                                         Progress="{Binding Progress}" 
+                                         ProgressColor="{Binding ColorHex}"
+                                         VerticalOptions="End" />
+                            
+                            <Label Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2"
+                                   Text="{Binding ProgressText}" 
+                                   FontSize="12" TextColor="Gray"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                            
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
+                    <Label Text="📝" FontSize="50" HorizontalOptions="Center" />
+                    <Label Text="Привычек пока нет. Добавьте первую!" FontSize="16" TextColor="Gray" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            
+        </CollectionView>
+    </Grid>
+</ContentPage>
